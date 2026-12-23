@@ -1,0 +1,44 @@
+﻿REVORA MOTO V26.0.0
+Môn Hội nhập và quản trị phần mềm
+Nguyễn Đăng Mạnh Tuấn, CNTT 18-07, Trường Đại học Đại Nam
+
+KHỞI ĐỘNG TRÊN WINDOWS
+
+1. Giải nén toàn bộ ZIP ra thư mục mới. Cài Node.js 22 hoặc 24 nếu máy chưa có.
+2. Nháy đúp CHAY-V26.cmd và giữ cửa sổ mở. Hoặc mở chính thư mục chứa CHAY-V26.cmd
+   bằng VS Code rồi nhấn F5. Chỉ cần chọn một cách. Không cần chạy npm install.
+3. Nếu trình duyệt chưa mở, truy cập http://127.0.0.1:5526/
+   Kiểm tra dòng REVORA MOTO / V26. Tạo quản trị viên và tự đặt mật khẩu
+   từ 10 đến 128 ký tự. Giữ dấu chọn khởi tạo dữ liệu mẫu.
+4. Lần sau chạy lại cùng cách và đăng nhập bằng tài khoản vừa tạo.
+   Dừng máy chủ bằng Ctrl+C. Chạy npm run backup từ thư mục ngoài để sao lưu.
+
+Thư mục revora chứa đủ 203 tệp mã nguồn gốc như khi thực hiện video.
+Không mở thư mục con này làm thư mục chính trong VS Code nếu muốn dùng cổng 5526.
+Trình chạy gốc bên trong revora dùng cổng 5511 và kho dữ liệu cũ.
+Trình chạy ngoài dùng cổng 5526 và lưu tại %USERPROFILE%\.revora-v26-5526.
+Dữ liệu các bản trước được giữ nguyên. Tài khoản cũ không tự chuyển sang.
+
+THỬ LẠI CA YAMAHA R3 TRONG VIDEO
+
+1. Đặt lịch cho khách tại quầy. Chọn Yamaha R3, biển số minh họa 29A-01807.
+2. Tiếp nhận, chẩn đoán, chọn thợ. Lập báo giá tại kho Hà Đông.
+3. Chọn 1 nhớt tổng hợp 10W-40 giá 180.000 đ. Mở Thêm phụ tùng, chọn 1 bugi
+   iridium giá 215.000 đ. Tiền công 200.000 đ, giảm 10.000 đ. Tổng 585.000 đ.
+4. Duyệt báo giá, cấp vật tư, xác nhận sửa xong và vệ sinh. Ghi lịch hẹn
+   24.000 km. Đánh dấu đủ sáu mục kiểm định sau khi đã kiểm tra.
+5. Chuyển xe vào B1, chọn nhận tại quầy và nhập mã bàn giao.
+   Chọn trả sau để xem công nợ. Vào Tổng quỹ và thuế, xác nhận đã thu đủ
+   tiền mặt. Kiểm tra quỹ tăng 585.000 đ và công nợ của phiếu về 0.
+6. Trong Quản trị, mở Dự án, Kanban công việc và Trung tâm công việc AI.
+   Dự án nâng cấp R3 mẫu là ví dụ quản lý công việc riêng. Hạn và số thẻ
+   có thể khác ngày quay. Camera và giọng kể trong video được dựng riêng.
+
+GMAIL VÀ TÀI CHÍNH
+
+Đọc revora/HUONG-DAN-GMAIL.md và revora/VAN-HANH-V26.md.
+Khi dùng trình chạy ngoài, thay địa chỉ cổng 5511 trong tài liệu bằng 5526
+và dùng mục Quản trị, Kết nối Gmail trong giao diện. Cần cấu hình OAuth của
+chính bạn. Dùng một địa chỉ do bạn quản lý để gửi thử. Việc kết nối và cho phép
+thông báo được thực hiện riêng. Gói này không chứa thông tin đăng nhập.
+Sổ quỹ và thuế là sổ nội bộ, không tự chuyển tiền hay nộp thuế.

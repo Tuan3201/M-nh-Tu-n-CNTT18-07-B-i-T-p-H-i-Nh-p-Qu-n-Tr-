@@ -1,0 +1,12 @@
+{
+  "version":"0.2.0",
+  "configurations":[{
+    "name":"REVORA MOTO V26 · 5526",
+    "type":"node",
+    "request":"launch",
+    "program":"${workspaceFolder}/run-v26.cjs",
+    "args":["--open"],
+    "cwd":"${workspaceFolder}",
+    "console":"integratedTerminal"
+  }]
+}

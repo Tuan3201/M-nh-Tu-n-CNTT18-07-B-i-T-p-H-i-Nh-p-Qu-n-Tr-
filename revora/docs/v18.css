@@ -1,0 +1,443 @@
+#rv16 #modules17 {
+  grid-template-columns: repeat(4, 1fr) 0.88fr;
+  gap: 4px;
+}
+#rv16 #modules17 [data-lv] {
+  background: #163148;
+  border-color: #32607b;
+  color: #f0f7ff;
+  letter-spacing: 0.35px;
+}
+#rv16 #modules17 [data-lv='hands'],
+#rv16 .tools17 [data-lv='hands'] {
+  color: #152537;
+  background: #ffb36c;
+  border-color: #ffb36c;
+}
+#rv16 #modules17 [data-lv='world'] {
+  background: #06666f;
+  color: #e6fffa;
+}
+#rv16 #modules17 [data-lv='cinema'] {
+  grid-column: 4/-1;
+}
+#rv16 .tools17 [data-lv] {
+  min-width: 20%;
+}
+#living18 {
+  --ice: #68ebe2;
+  --divider: #2e445a;
+  --dim: #a4bacc;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  max-width: 100vw;
+  max-height: 100dvh;
+  width: min(1540px, 97vw);
+  height: min(930px, 95dvh);
+  background: #101e2e;
+  color: #eaf5ff;
+  border: 1px solid #485973;
+  border-radius: 18px;
+  box-shadow: 0 25px 80px #050d21a8;
+  font:
+    14px/1.48 Inter,
+    Arial,
+    sans-serif;
+  overflow: hidden;
+  color-scheme: dark;
+}
+#living18[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+#living18::backdrop {
+  background: #041124c7;
+  backdrop-filter: blur(6px);
+}
+#living18 * {
+  box-sizing: border-box;
+}
+#living18 header,
+#living18 nav,
+#living18 .row18,
+#lvDock,
+#living18 strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#living18 header {
+  padding: 12px 16px;
+  justify-content: space-between;
+  background: #101d2e;
+  border-bottom: 1px solid var(--divider);
+}
+#living18 header strong {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+#living18 header i {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  background: var(--ice);
+  border-radius: 10px;
+  color: #103657;
+  font-weight: 950;
+  font-size: 23px;
+}
+#living18 header em {
+  font: 700 13px monospace;
+  color: var(--ice);
+}
+#living18 button,
+#living18 select {
+  border: 1px solid #37506a;
+  border-radius: 9px;
+  background: #21364b;
+  color: #e9f6ff;
+  padding: 9px 12px;
+  font: 600 12px/1.36 inherit;
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 12px;
+  cursor: pointer;
+  min-height: 37px;
+  transition: background 0.16s;
+}
+#living18 button:hover {
+  background: #305171;
+  border-color: #54cbc5;
+}
+#living18 button.solid18 {
+  background: var(--ice);
+  color: #092a35;
+  border-color: transparent;
+}
+#living18 nav button {
+  background: transparent;
+  letter-spacing: 0.8px;
+  border-color: transparent;
+}
+#living18 #lvOrder {
+  margin-left: auto;
+  max-width: 232px;
+}
+#living18 .lvBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 375px);
+  min-height: 0;
+}
+#living18 aside {
+  position: relative;
+  min-height: 0;
+  padding: 22px;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--divider);
+  background: linear-gradient(153deg, #162a40, #0f1e30 65%);
+}
+#living18 aside select {
+  width: 100%;
+  margin: 4px 0 10px;
+}
+#living18 small {
+  color: var(--ice);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: bold;
+}
+#living18 h2 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+  margin: 7px 0;
+}
+#living18 h3 {
+  font-size: 15px;
+  margin: 18px 0 8px;
+}
+#living18 p {
+  color: var(--dim);
+  font-size: 13px;
+  margin: 8px 0 15px;
+}
+#living18 .row18 {
+  flex-wrap: wrap;
+  margin: 9px 0;
+}
+#living18 .row18 button {
+  flex: 1 0 auto;
+}
+#living18 .line18,
+#living18 blockquote {
+  background: #20364c;
+  border-radius: 10px;
+  margin: 9px 0 14px;
+  padding: 14px;
+  color: #d7e6f6;
+  font-size: 13px;
+}
+#living18 blockquote {
+  border-left: 3px solid var(--ice);
+  font-size: 14px;
+}
+#living18 .line18 h3 {
+  margin: 6px 0;
+  color: white;
+  font-size: 18px;
+}
+#living18 .stats18 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin: 6px 0 16px;
+}
+#living18 .stats18 span {
+  font-size: 12px;
+  color: var(--dim);
+  background: #0c1b2c;
+  border-radius: 8px;
+  padding: 9px;
+}
+#living18 .stats18 b {
+  display: block;
+  font-size: 23px;
+  color: white;
+}
+#living18 .lvScene {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+#living18 canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  display: block;
+}
+#living18 .lvStamp,
+#lvDock,
+#lvNotice {
+  position: absolute;
+  color: white;
+  background: #0d1b2ee8;
+  box-shadow: 0 5px 22px #03172540;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+#living18 .lvStamp {
+  top: 14px;
+  left: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  max-width: 94%;
+  padding: 8px 13px;
+  pointer-events: none;
+}
+#lvNotice {
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  width: max-content;
+  max-width: 90%;
+  padding: 12px;
+  color: #fff2cb;
+  pointer-events: none;
+}
+#lvDock {
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px;
+  white-space: nowrap;
+  max-width: 99%;
+  touch-action: none;
+}
+#lvDock button {
+  touch-action: none;
+  user-select: none;
+}
+#living18 progress,
+#living18 [data-act='use'] {
+  width: 100%;
+  accent-color: var(--ice);
+}
+#living18 progress {
+  height: 8px;
+}
+#living18 [data-act='use'] {
+  margin: 6px 0;
+  min-height: 45px;
+  font-size: 14px;
+}
+#living18 .lvReel {
+  display: grid;
+  gap: 6px;
+}
+#living18 .lvReel button {
+  text-align: left;
+  font-weight: 400;
+}
+#living18 .lvReel b {
+  display: block;
+  margin: 4px 0;
+  font-size: 13px;
+}
+#living18 .solid18 small {
+  color: #164154;
+}
+#living18 #seek18 {
+  width: min(31vw, 380px);
+  accent-color: var(--ice);
+}
+#living18 .map18 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+#living18 .map18 button {
+  display: flex;
+  align-items: center;
+  padding: 8px 6px;
+  gap: 6px;
+  font-size: 12px;
+  text-align: left;
+}
+#living18 .map18 em {
+  font: 700 11px monospace;
+  padding: 5px 4px;
+  border-radius: 5px;
+  color: white;
+}
+#living18.full18 {
+  height: 100dvh;
+  width: 100vw;
+  border-radius: 0;
+}
+#living18.full18 .lvBody {
+  display: block;
+}
+#living18.full18 .lvScene {
+  height: 100%;
+}
+#living18.full18 aside {
+  display: none;
+}
+@media (max-width: 820px) {
+  #living18 {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  #living18 header {
+    padding: 7px;
+    flex-wrap: wrap;
+  }
+  #living18 header strong {
+    font-size: 12px;
+  }
+  #living18 header nav {
+    width: 100%;
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #living18 #lvOrder {
+    max-width: 40vw;
+  }
+  #living18 button,
+  #living18 select {
+    padding: 6px 8px;
+    font-size: 11px;
+    min-height: 33px;
+  }
+  #living18 .lvBody {
+    grid-template-columns: 1fr;
+    grid-template-rows: 49% minmax(0, 1fr);
+  }
+  #living18 aside {
+    padding: 14px;
+  }
+  #lvDock {
+    gap: 3px;
+    bottom: 5px;
+  }
+  #living18 .lvStamp {
+    top: 5px;
+    left: 5px;
+    font-size: 10px;
+  }
+  #living18 h2 {
+    font-size: 20px;
+  }
+}
+@media (max-height: 540px) and (min-width: 650px) {
+  #living18 .lvBody {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    grid-template-rows: 100%;
+  }
+  #living18 header strong {
+    display: none;
+  }
+  #living18 header nav {
+    width: auto;
+    order: 0;
+  }
+}
+#living18 header,
+#living18 aside {
+  inset: auto;
+  height: auto;
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  max-height: none;
+  max-width: none;
+  min-width: 0;
+  visibility: visible;
+}
+#living18 header {
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid #36485d;
+}
+#living18 aside {
+  display: block;
+  border: 0;
+  border-left: 1px solid var(--divider);
+}
+#living18 .lvBody {
+  height: 100%;
+  overflow: hidden;
+}
+#living18 .lvScene {
+  min-width: 0;
+}
+#living18.filmGrade18 canvas {
+  filter: contrast(1.075) saturate(1.08);
+}
+#living18.filmGrade18 .lvScene:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, transparent 58%, #07162a55);
+}
+#living18 .lvStamp,
+#lvDock,
+#lvNotice {
+  z-index: 1;
+}

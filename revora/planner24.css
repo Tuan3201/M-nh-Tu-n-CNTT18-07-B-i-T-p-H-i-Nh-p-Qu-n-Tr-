@@ -1,0 +1,268 @@
+/* Điều phối dự án V24 */
+.hero24,
+.duo24,
+.grid24,
+.track24,
+.warn24,
+.step24 {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.hero24 {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-radius: 19px;
+  padding: 26px clamp(20px, 3vw, 40px);
+  background:
+    radial-gradient(ellipse at 92% 160%, #0e9188, transparent 63%),
+    linear-gradient(112deg, #122041, #233d77);
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero24:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(90deg, transparent 20%, black);
+}
+.hero24 h2 {
+  font-size: clamp(20px, 2.1vw, 30px);
+  margin: 10px 0;
+  color: white;
+  letter-spacing: -0.03em;
+}
+.wmain .hero24 small {
+  font-weight: 700;
+  color: #7af3d8;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+.hero24 p {
+  color: #dee7fe;
+  margin: 6px 0 20px;
+  font-size: 14px;
+}
+.wmain .hero24 .wprimary {
+  background: #69efd0;
+  color: #0a3444;
+  border-color: #69efd0;
+}
+.wmain .hero24 .wprimary:hover {
+  background: #a9fbe7;
+  color: #122041;
+}
+.dial24,
+.dial24 div {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+}
+.dial24 {
+  width: 150px;
+  height: 150px;
+  background: conic-gradient(#73f1d8 var(--p), #ffffff25 0);
+  box-shadow: 0 0 0 9px #ffffff0a;
+}
+.dial24 div {
+  width: 137px;
+  height: 137px;
+  background: #173b60;
+}
+.dial24 strong {
+  font-size: 34px;
+}
+.hero24 .dial24 small {
+  font-weight: 500;
+  color: white;
+  letter-spacing: 0;
+}
+.duo24 {
+  grid-template-columns: minmax(0, 1.65fr) minmax(265px, 1fr);
+  align-items: start;
+}
+.duo24 > .wpanel + .wpanel {
+  margin-top: 0;
+}
+.track24,
+.warn24 {
+  padding: 16px 0;
+  border-top: 1px solid #e7edf5;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.track24:last-child,
+.warn24:last-child {
+  padding-bottom: 3px;
+}
+.track24 .wrow {
+  flex-wrap: wrap;
+}
+.track24 .wlink,
+.warn24 .wlink {
+  justify-self: start;
+  text-align: left;
+}
+.dots24 {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wmain .dots24 button {
+  background: #f1f4fa;
+  font-size: 12px;
+  border: 0;
+  padding: 7px 9px;
+  color: #52617c;
+}
+.dots24 button b {
+  border-radius: 6px;
+  background: #fff8;
+  min-width: 19px;
+  padding: 2px 3px;
+  color: inherit;
+}
+.wmain .dots24 .now24 {
+  color: white;
+  background: #355acf;
+}
+.wmain .dots24 .now24 b {
+  color: #153777;
+  background: #eaf2ff;
+}
+.wmain .dots24 .passed24 {
+  color: #137667;
+  background: #d7f8f0;
+}
+.wmain .dots24 button:hover {
+  box-shadow: inset 0 0 0 1px #3664e5;
+}
+.scroll24 {
+  overflow: auto;
+}
+.wmain .heat24 {
+  border-spacing: 5px;
+  font-size: 13px;
+  min-width: 610px;
+  width: 100%;
+  border-collapse: separate;
+}
+.wmain .heat24 :is(th, td) {
+  padding: 9px;
+  text-align: center;
+  border: 0;
+  border-radius: 7px;
+  color: #425270;
+}
+.wmain .heat24 th:first-child {
+  text-align: left;
+}
+.wmain .heat24 td {
+  background: #f5f7fb;
+}
+.wmain .heat24 .full24 {
+  background: #fde6cf;
+  color: #94450a;
+  font-weight: bold;
+}
+.wmain .heat24 .medium24 {
+  background: #bdd7ff;
+  color: #194694;
+}
+.wmain .heat24 .light24 {
+  background: #d2f6ef;
+  color: #136755;
+}
+#editor:has(.grid24) {
+  width: 95vw;
+  max-width: 920px;
+}
+.grid24 {
+  gap: 8px;
+}
+.step24 {
+  grid-template-columns: 1.35fr 1.2fr 72px 1fr;
+  align-items: center;
+  border: 1px solid #dee6f2;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #f6f9fd;
+}
+.step24 > * {
+  min-width: 0;
+}
+.step24 small {
+  margin: 4px 0;
+  display: block;
+}
+.step24 strong {
+  font-size: 14px;
+}
+.wdetail .step24 :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 8px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.wdetail form[data-wform='launch24'] button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 970px) {
+  .duo24 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .step24 {
+    grid-template-columns: minmax(0, 1fr) 78px;
+  }
+  .step24 > :first-child,
+  .step24 > :last-child {
+    grid-column: 1/-1;
+  }
+  .step24 > :last-child {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero24 {
+    grid-template-columns: 1fr;
+  }
+  .dial24 {
+    display: none;
+  }
+  .hero24 p {
+    line-height: 1.6;
+  }
+}
+
+.wmain .track24 {
+  padding: 14px;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.wmain .track24 .meter21 em {
+  color: #136755;
+}
+.wmain .heat24 td:has(button) {
+  padding: 0;
+}
+.wmain .heat24 td button {
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+.wmain .heat24 td button:hover {
+  box-shadow: inset 0 0 0 1px #3c69dd;
+}

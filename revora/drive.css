@@ -1,0 +1,846 @@
+#views .driveStart {
+  background: #d1fb56;
+  color: #11253b;
+}
+#views .driveStart:hover {
+  background: #efffb5;
+  color: #172b30;
+}
+@media (max-width: 1420px) {
+  #views .txt {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  #views .demoStart span,
+  #views .demoEnd span,
+  #views .roadStart span {
+    display: none;
+  }
+  #views button {
+    padding-inline: 5px;
+    min-width: 25px;
+  }
+}
+@media (max-width: 420px) {
+  #views .factoryBtn,
+  #views [data-a='mill'] {
+    display: none;
+  }
+  #views .driveStart {
+    font-size: 11px;
+  }
+  #views button {
+    padding-inline: 4px;
+  }
+}
+#driveApp {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  color: #f6f9ff;
+  background: #0d1624;
+  --acid: #d6ff56;
+  --pale: #acc1d6;
+  user-select: none;
+}
+#driveApp::backdrop {
+  background: #0d1624;
+}
+#driveApp button {
+  background: transparent;
+  font-size: 13px;
+  color: inherit;
+  white-space: nowrap;
+}
+#driveApp button:hover {
+  background: #ffffff1f;
+  color: white;
+}
+#driveApp button:focus-visible {
+  outline: 2px solid var(--acid);
+}
+#driveApp button.lime {
+  background: var(--acid);
+  color: #0b2534;
+  font-weight: 800;
+}
+#driveApp button.lime:hover {
+  background: #efffbc;
+}
+#driveApp button.ghost {
+  border: 1px solid #ffffff42;
+}
+#driveApp button.handoff {
+  background: #1465d2;
+}
+#driveApp small {
+  color: var(--pale);
+  letter-spacing: 0.11em;
+  font-weight: 600;
+}
+.depWrap {
+  display: grid;
+  grid-template-rows: 72px 1fr;
+  grid-template-columns: clamp(284px, 26vw, 416px) minmax(0, 1fr);
+  height: 100%;
+}
+.depWrap .depHdr {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3%;
+  background: #0a1422;
+  border-bottom: 1px solid #ffffff15;
+}
+.depWrap .depHdr b {
+  font: bold italic 19px Arial;
+  letter-spacing: 1px;
+}
+.depWrap .depHdr em,
+.depWrap .depHdr i,
+#driveApp .depName small,
+#driveApp .depotTitle small {
+  color: var(--acid);
+}
+.depWrap .depHdr i {
+  display: inline-block;
+  font-size: 24px;
+  margin-right: 8px;
+  transform: skew(-15deg);
+}
+.depLeft {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 12px;
+  background: #111f30;
+  border-right: 1px solid #ffffff12;
+}
+.depotTitle h2 {
+  font-size: 34px;
+  margin: 4px 0 14px;
+}
+.depSwitch {
+  display: flex;
+  background: #091421;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+.depSwitch button {
+  flex: 1;
+}
+#driveApp button.sel {
+  background: #2b435e;
+}
+.depList {
+  overflow: auto;
+  flex: 1;
+  scrollbar-color: #415874 transparent;
+  scrollbar-width: thin;
+}
+#driveApp .depList button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  padding: 15px 12px;
+  white-space: normal;
+  border: 1px solid transparent;
+}
+.depList i {
+  width: 7px;
+  height: 32px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #ffffff44;
+}
+.depList span {
+  flex: 1;
+}
+#driveApp .depList small {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+  font-weight: 400;
+}
+.depList strong {
+  font: italic bold 20px Arial;
+  color: var(--pale);
+}
+#driveApp .depList .current {
+  background: #223444;
+  border-color: #c8fa5170;
+}
+.depList .current strong {
+  color: var(--acid);
+}
+#driveApp .autoDep {
+  margin-top: 10px;
+  background: #203347;
+  font-size: 11px;
+}
+#driveApp p {
+  color: var(--pale);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.depShow {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0e1726 0%, #293e58 56%, #47617b 56.2%, #1b3044 60%, #0d1624 80%);
+}
+.depShow:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 44%;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11%, #060f192d 11% 11.35%),
+    radial-gradient(ellipse at bottom, #7395a9a3, transparent 68%);
+  border-bottom: 2px solid #c7ecff90;
+  box-shadow: 0 0 26px #91daf49e;
+}
+.depName {
+  padding: 4% 6% 0;
+  z-index: 2;
+}
+.depName h2 {
+  margin: 5px 0;
+  font: italic 900 clamp(28px, 4vw, 68px) / 1.03 Arial;
+  letter-spacing: -0.05em;
+}
+.depStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.depRing {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  bottom: 5%;
+  height: 31%;
+  border: 3px solid #addef0a6;
+  box-shadow:
+    inset 0 0 28px #c4eaff66,
+    0 10px 0 #0d2435,
+    0 12px 0 #597e8c,
+    0 14px 0 #b9d457,
+    0 20px 40px #071221;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #060d1b 0%, #16273a 29%, #415671 72%);
+}
+#depPreview {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  height: 148%;
+  max-width: 100%;
+  object-fit: contain;
+  touch-action: none;
+  cursor: grab;
+}
+.depData {
+  position: relative;
+  padding: 14px 6% 2%;
+  z-index: 1;
+}
+.depSpecs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  border-top: 1px solid #ffffff36;
+  padding: 18px 0;
+}
+.depSpecs span {
+  font-size: 12px;
+}
+.depSpecs strong {
+  font: italic bold clamp(21px, 2.4vw, 39px) Arial;
+}
+#driveApp .depSpecs small {
+  display: block;
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+.depButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#driveApp .depButtons button {
+  padding: 14px 23px;
+  font-size: 15px;
+}
+#driveScene,
+#raceHud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#raceHud {
+  pointer-events: none;
+  background: linear-gradient(#08122b55, transparent 16%, transparent 75%, #07132477);
+}
+#raceHud button {
+  pointer-events: auto;
+  padding: 10px 14px;
+  background: #0d1e33d9;
+  border: 1px solid #ffffff36;
+  border-radius: 9px;
+}
+#raceHud button:hover {
+  background: #2e485f;
+}
+#raceHud button.lime {
+  background: var(--acid);
+}
+.gameTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px;
+  gap: 6px;
+}
+.gameTop > div:first-child,
+.tach,
+.dMap,
+#nextGate:not(:empty),
+#driveMsg:not(:empty) {
+  border-radius: 14px;
+  background: #09182cdd;
+  border: 1px solid #f5ffff42;
+  box-shadow: 0 5px 16px #0002;
+}
+.gameTop > div:first-child {
+  padding: 12px 18px;
+}
+.gameTop > div:last-child {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#raceHud .gameTop small {
+  color: var(--acid);
+}
+.gameTop b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  font-style: italic;
+}
+.dMap,
+.tach {
+  position: absolute;
+  bottom: 25px;
+  padding: 10px;
+}
+.dMap {
+  left: 24px;
+  text-align: center;
+}
+#driveMap {
+  display: block;
+  width: clamp(120px, 15vw, 198px);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.tach {
+  right: 24px;
+  padding: 12px 20px;
+  text-align: right;
+}
+.tach b {
+  font: bold italic clamp(45px, 5vw, 90px) / 1 Arial;
+  letter-spacing: -0.06em;
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+#gear {
+  display: inline-block;
+  vertical-align: top;
+  background: var(--acid);
+  font: italic bold 16px Arial;
+  border-radius: 5px;
+  padding: 4px 7px;
+  color: #142234;
+  margin-right: 10px;
+}
+.tach div {
+  height: 5px;
+  margin: 9px 0;
+  background: #e3fdff36;
+  overflow: hidden;
+  transform: skew(-20deg);
+}
+.tach i {
+  display: block;
+  height: 100%;
+  background: #52e5ff;
+  width: 100%;
+}
+#rev {
+  background: var(--acid);
+}
+.driveTips,
+#driveMsg,
+#nextGate {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+#nextGate {
+  top: 14%;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#nextGate b {
+  font-size: 25px;
+  display: inline-block;
+  color: var(--acid);
+  margin-right: 10px;
+}
+#driveMsg {
+  top: 25%;
+  font-size: 17px;
+  font-weight: 800;
+}
+#nextGate:not(:empty),
+#driveMsg:not(:empty) {
+  padding: 8px 18px;
+}
+.driveTips {
+  bottom: 26px;
+  width: min(58%, 700px);
+  font-size: 12px;
+  text-shadow: 0 2px 6px #000;
+  line-height: 2;
+}
+.driveTips b {
+  color: var(--acid);
+}
+.driveTouch {
+  display: none;
+}
+#pauseBox {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #07182bc4;
+  pointer-events: auto;
+  text-align: center;
+  overflow: auto;
+}
+#pauseBox > div {
+  background: #122438;
+  max-width: 94%;
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid #ffffff40;
+}
+#pauseBox h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+#pauseBox button {
+  margin: 5px;
+}
+@media (pointer: coarse), (max-width: 850px) {
+  .driveTips {
+    display: none;
+  }
+  .driveTouch {
+    display: flex;
+    position: absolute;
+    bottom: 18px;
+    left: 12px;
+    right: 12px;
+    justify-content: space-between;
+  }
+  #raceHud .driveTouch button {
+    padding: 0;
+    margin: 2px;
+    width: clamp(46px, 8vw, 76px);
+    height: 58px;
+    font-size: 16px;
+    touch-action: none;
+  }
+  #raceHud .driveTouch button.pressed {
+    background: #fff;
+    color: #10243e;
+  }
+  .dMap,
+  .tach {
+    bottom: 92px;
+    transform: scale(0.8);
+  }
+  .dMap {
+    left: 10px;
+    transform-origin: bottom left;
+  }
+  .tach {
+    right: 10px;
+    transform-origin: bottom right;
+  }
+  .gameTop {
+    padding: 8px;
+  }
+  .gameTop b {
+    font-size: 14px;
+  }
+  #raceHud .gameTop button {
+    font-size: 11px;
+    padding: 7px;
+  }
+  #nextGate {
+    top: 19%;
+    font-size: 12px;
+  }
+  #driveMsg {
+    top: 32%;
+  }
+}
+@media (max-width: 740px) {
+  .depWrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: 52px auto 1fr;
+  }
+  .depotTitle,
+  .depLeft p {
+    display: none;
+  }
+  .depLeft {
+    padding: 8px 10px 0;
+  }
+  .depSwitch {
+    margin-bottom: 5px;
+  }
+  .depList {
+    display: flex;
+    flex: auto;
+  }
+  #driveApp .depList button {
+    min-width: 163px;
+    width: auto;
+    padding: 8px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .depList strong {
+    font-size: 14px;
+  }
+  #driveApp .autoDep {
+    margin: 4px 0;
+    padding: 5px;
+  }
+  .depName,
+  .depData {
+    padding: 12px;
+  }
+  .depSpecs {
+    padding: 10px 0;
+    gap: 4px;
+  }
+  .depSpecs span,
+  #driveApp .depSpecs small {
+    font-size: 9px;
+  }
+  .depSpecs strong {
+    font-size: 17px;
+  }
+  #driveApp .depButtons button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .depButtons {
+    gap: 5px;
+  }
+  #driveApp .depData p {
+    font-size: 10px;
+  }
+  .gameTop > div:first-child {
+    padding: 8px;
+    min-width: 120px;
+  }
+  .gameTop > div:last-child {
+    gap: 4px;
+  }
+  .dMap,
+  .tach {
+    transform: scale(0.64);
+  }
+  .tach b {
+    font-size: 49px;
+  }
+}
+@media (max-height: 575px) {
+  .depWrap {
+    height: 620px;
+  }
+  #driveApp {
+    overflow: auto;
+  }
+  .dMap,
+  .tach {
+    transform: scale(0.58);
+  }
+  .driveTips {
+    display: none;
+  }
+  .gameTop > div:first-child {
+    padding: 6px;
+  }
+  #nextGate {
+    top: 22%;
+  }
+  #driveMsg {
+    top: 38%;
+  }
+}
+#rv16 button.litre181 {
+  display: flex;
+  width: 100%;
+  margin: 8px 0;
+  background: linear-gradient(105deg, #0b3857, #045c67);
+  border: 0;
+  color: #d9fffc;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+}
+#driveApp .engine181 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #d7f0fc;
+  padding: 4px 0;
+}
+#driveApp .engine181 span {
+  font-weight: 700;
+}
+#driveApp .engine181 button {
+  padding: 7px 11px;
+  background: #122438;
+  color: #d4ff72;
+  border: 1px solid #d4ff7266;
+}
+#driveApp .engine181 button.playing181 {
+  color: #162230;
+  background: #d4ff72;
+}
+#driveApp .engine181 label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#volume181 {
+  accent-color: #d4ff72;
+  width: 86px;
+  height: 17px;
+  padding: 0;
+  cursor: pointer;
+}
+#driveApp .depSwitch button {
+  white-space: nowrap;
+  padding: 9px 5px;
+  font-size: 12px;
+}
+#soundRev181 {
+  color: #cbfd69;
+}
+#lifeMotor181 {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  margin: 10px auto;
+  padding: 10px;
+  background: #173c5c;
+  color: white;
+}
+@media (max-width: 760px) {
+  #driveApp .engine181 {
+    font-size: 11px;
+    gap: 5px;
+  }
+  #driveApp .engine181 button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  #driveApp .engine181 label {
+    font-size: 10px;
+  }
+  #volume181 {
+    width: 66px;
+  }
+  #driveApp .depName h2 {
+    font-size: 24px;
+  }
+  #driveApp .depButtons button {
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 740px) {
+  #driveApp .depWrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 52px auto minmax(0, 1fr);
+    min-height: 635px;
+  }
+  #driveApp .depLeft,
+  #driveApp .depShow,
+  #driveApp .depHdr {
+    min-width: 0;
+  }
+  #driveApp .depList button {
+    flex-shrink: 0;
+  }
+  #driveApp .depHdr b {
+    font-size: 14px;
+  }
+  #driveApp .depHdr button {
+    font-size: 11px;
+    padding: 7px;
+  }
+  #driveApp .depShow {
+    overflow: auto;
+  }
+  #driveApp .depStage {
+    min-height: 110px;
+  }
+  #driveApp .engine181 label {
+    font-size: 11px;
+  }
+}
+
+#rv16 #rvPanel > button.litre181 {
+  margin: 0;
+  border-radius: 0;
+  gap: 7px;
+  min-height: 34px;
+  color: #efffd2;
+}
+#driveApp #depSelect182 { display:none }
+#driveApp .depSwitch button { font-size: 11px; padding: 9px 3px }
+#driveApp .depSwitch [data-drv="litres"] { flex-grow: 1.25 }
+@media (max-width: 740px) {
+  #driveApp #depSelect182 {
+    display: block;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 650;
+    padding: 10px;
+    color: #d5ff91;
+    background: #112338;
+    border: 1px solid #638f8f;
+    border-radius: 10px;
+  }
+  #driveApp .depList {display:none}
+  #rv16 #rvPanel > button.litre181 { min-height: 29px; padding: 4px; }
+}
+#rv16 .quick183 {display:grid; grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);background:#0c334f;gap:2px}
+#rv16 .quick183 button {margin:0; border-radius:0; font-size:13px; padding:7px 2px; gap:5px;min-height:35px;}
+#rv16 .quick183 button.vaultBtn183 {background:#c6fc78;color:#142e3c;font-weight:800}
+#driveApp .vault183 {display:flex;gap:6px;margin:0 0 9px}
+#driveApp .vault183 button {padding:8px 7px; flex:auto;font-size:13px}
+#driveApp .vault183 button.sel {color:#cdff8a}
+#driveApp .depList button span {overflow-wrap:anywhere}
+#driveApp .depName h2 {overflow-wrap:anywhere}
+@media(max-width:740px) {
+  #driveApp .vault183 {margin:0 0 5px}
+  #driveApp .vault183 button {padding:6px}
+  #rv16 .quick183 button {font-size:12px;padding:6px 2px;min-height:28px}
+}
+
+/* V19 · Phòng so xe */
+#rv16 .duelEntry19 button {width:100%; border-radius:0; background:#163855; color:#d2ff65; gap:6px;font-size:14px;min-height:34px;justify-content:center}
+#rv16 .duelEntry19 button:hover {background:#28506a}
+.race19 {height:100%;overflow:auto;background:radial-gradient(ellipse at 50% -12%,#213854 0,transparent 63%),#09111e;color:#edf5ff;user-select:text}
+.raceInner19 {max-width:1030px;margin:auto;padding:clamp(15px,3vh,36px) 24px 32px}
+.race19 .topRace19,.race19 .line19,.race19 footer,.race19 .go19,.race19 .tools19 {display:flex;align-items:center;gap:10px}
+.race19 .topRace19,.race19 .go19,.race19 .info19 {justify-content:space-between}
+.race19 .topRace19 small {letter-spacing:2px;font-size:13px;color:#d4ff63;font-weight:800}
+.race19 h2 {margin:4px 0 0;line-height:1.15;font-size:clamp(24px,3vw,36px);color:#fff;letter-spacing:-.8px}
+#driveApp .race19 button {font-size:14px;padding:10px 15px;border-radius:10px}
+.race19 .tools19 {margin:17px 0;flex-wrap:wrap}
+.race19 .tools19 span,.race19 p {font-size:14px;color:#b3c6de;line-height:1.48;margin:0}
+.race19 .pair19 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lane19 {background:#121f32;border-radius:20px;border:1px solid #ffffff20;overflow:hidden;--paint19:#d4ff63;--halo19:#597446}
+.laneB {--paint19:#65dff7;--halo19:#226586}
+.lane19 .line19 {padding:13px 16px}
+.lane19 .line19 b {display:grid;place-items:center;border-radius:8px;background:var(--paint19);color:#081829;font-size:18px;height:34px;width:34px}
+#driveApp .lane19 select {margin:0;flex:1;min-width:0;width:100%;background:#1b304a;color:white;font-size:16px;font-weight:700;padding:10px 28px 10px 12px;border:1px solid #435775;border-radius:9px;cursor:pointer;text-overflow:ellipsis;appearance:none;background-image:linear-gradient(45deg,transparent 50%,white 50%), linear-gradient(135deg,white 50%,transparent 50%);background-size:6px 6px;background-position:right 15px top 52%,right 9px top 52%;background-repeat:no-repeat}
+.stand19 {height:clamp(175px,30vh,288px);position:relative;background:radial-gradient(ellipse at 50% 70%,var(--halo19),transparent 76%),linear-gradient(#0a1323,#1a2c40 74%,#112238 75%,#233649);isolation:isolate}
+.stand19:before {content:'';position:absolute;inset:69% 8% 5%;border-radius:50%;background:radial-gradient(#050c19 13%,#17293a 67%,#617e8d);border-bottom:2px solid var(--paint19);box-shadow:0 9px 0 #0c192a,0 11px 24px #061127}
+.stand19 canvas {position:absolute;width:100%;height:100%;object-fit:contain;bottom:0}
+.stand19 small {position:absolute;left:16px;top:12px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--paint19)}
+.lane19 dl {margin:0;display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:14px 18px 17px;border-top:1px solid #ffffff1f}
+.lane19 dt {color:#b9cce1;font-size:14px}
+.lane19 dd {margin:3px 0 0;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.lane19 dl div:nth-child(2) dd {color:var(--paint19)}
+.race19 .go19 {margin:18px 0 8px;background:#1b2c42;border-radius:15px;padding:15px 17px}
+.race19 .go19 b {font-size:18px}
+#driveApp .go19 button {font-size:17px;padding:14px 22px}
+.race19 footer {margin:16px 0 8px;padding-top:15px;border-top:1px solid #ffffff29}
+.race19 footer div {flex:1}
+#msg19,.result19 strong {color:#d2ff71}
+#track19 {position:absolute;left:18px;bottom:6%;width:min(260px,26%);padding:14px;background:#081628dc;border-radius:12px;color:#fff;font-size:14px}
+#track19 div {display:flex;justify-content:space-between;gap:10px}
+#track19 progress {display:block;margin:7px 0;height:9px;width:100%;accent-color:#d6ff56}
+#track19 progress+progress {accent-color:#59def7}
+.dash19 .dMap,.dash19 [data-drv=left],.dash19 [data-drv=right],.dash19 [data-drv=reverse] {display:none}
+#raceHud.dash19 .ready19 {background:#cdff44;color:#102335;box-shadow:0 0 30px #ccff4377}
+#raceHud.dash19:has(.ready19) [data-drv=boost]{background:#cdff44;color:#102335}
+#pauseBox .result19 strong {display:inline-block;margin:6px 0 14px}
+@media(max-width:760px){
+ .raceInner19 {padding:14px 10px 24px}
+ .race19 .pair19 {gap:7px}
+ .lane19 {border-radius:13px}
+ .lane19 .line19 {padding:8px;gap:4px}
+ .lane19 .line19 b {font-size:14px;width:21px;height:26px}
+ #driveApp .lane19 select {font-size:14px;padding:9px 17px 9px 4px;background-position:right 10px top 52%,right 4px top 52%}
+ .stand19 {height:clamp(135px,33vw,192px)}
+ .stand19 small {font-size:11px;letter-spacing:.4px;left:7px;top:6px}
+ .lane19 dl {grid-template-columns:1fr 1fr;padding:10px;gap:8px}
+ .lane19 dd {font-size:15px}
+ .race19 .info19 {flex-direction:column;font-size:14px}
+ #driveApp .race19 button {padding:9px}
+ .race19 .go19 {flex-direction:column;align-items:stretch;gap:10px;margin-top:10px;padding:12px}
+ .race19 footer {flex-wrap:wrap}
+ .race19 footer div {flex-basis:100%}
+ #track19 {top:30%;bottom:auto;left:7px;padding:7px;font-size:12px;width:135px}
+ #track19 div {flex-wrap:wrap;gap:2px}
+ #track19 progress {margin:3px 0}
+ #rv16 .duelEntry19 button {font-size:12px;min-height:27px;padding:4px}
+}
+@media(max-width:525px){
+ .lane19 dl {grid-template-columns:1fr}
+ .lane19 dt {font-size:12px}
+ .lane19 dd {margin:0}
+ .race19 .tools19 {margin:10px 0;gap:5px}
+ #driveApp .tools19 button {font-size:13px}
+}

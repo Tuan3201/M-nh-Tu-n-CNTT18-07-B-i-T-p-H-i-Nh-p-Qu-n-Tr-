@@ -1,0 +1,20 @@
+{
+  "name": "revora-moto-3d",
+  "version": "26.0.0",
+  "description": "Mô phỏng gara mô tô thông minh 3D · CNTT 18-07",
+  "private": true,
+  "scripts": {
+    "lan": "node server.cjs --lan",
+    "backup": "node backup.cjs",
+    "connected": "node --env-file=.env server.cjs",
+    "start": "node server.cjs",
+    "test": "node tests/run.cjs",
+    "pages": "node build-pages.cjs",
+    "dev": "node server.cjs",
+    "gmail": "node gmail25.cjs",
+    "gmail:disconnect": "node gmail25.cjs disconnect"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

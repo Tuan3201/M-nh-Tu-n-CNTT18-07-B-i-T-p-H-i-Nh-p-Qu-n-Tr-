@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "REVORA MOTO V26 · Máy chủ và trình duyệt",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.cjs",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--open"
+      ],
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>REVORA MOTO · Gara thông minh 3D · V26 · CNTT 18-07</title>
+    <link rel="stylesheet" href="vendor/font.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="drive.css" />
+    <link rel="stylesheet" href="twin16.css" />
+    <link rel="stylesheet" href="v17.css" />
+    <link rel="stylesheet" href="v18.css" />
+  </head>
+  <body>
+    <div
+      id="boot"
+      role="status"
+      style="
+        position: fixed;
+        inset: 0;
+        background: #0a172c;
+        color: white;
+        z-index: 10000;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        font: 16px system-ui;
+        padding: 24px;
+      "
+    >
+      <strong style="font-size: 24px; letter-spacing: 2px"
+        >REVORA <span style="color: #3edbdc">MOTO</span></strong
+      >
+      <p id="bootText">Đang dựng gara 3D…</p>
+      <div id="bootHelp" hidden>
+        <p>Tải lại trang hoặc thử trình duyệt khác có hỗ trợ WebGL và cho phép lưu dữ liệu trang web.</p>
+        <button type="button" onclick="location.reload()">Thử lại</button>
+      </div>
+    </div>
+    <script>
+      let bootReady = false;
+      window.addEventListener(
+        'error',
+        function (ev) {
+          if (bootReady || !document.getElementById('bootHelp').hidden) return;
+          const missing = ev.target?.getAttribute?.('src') || ev.filename?.split('/').pop() || '';
+          document.getElementById('bootText').textContent =
+            'Không thể khởi động gara. ' + missing + (ev.lineno ? ' · dòng ' + ev.lineno : '');
+          document.getElementById('bootHelp').hidden = false;
+        },
+        true,
+      );
+    </script>
+    <canvas id="world" aria-label="Bản đồ gara, kéo để xoay và cuộn để thu phóng"></canvas>
+    <div id="labels"></div>
+    <button id="transfer" data-a="teamBook" hidden></button>
+    <button id="pin" data-a="job" hidden></button>
+    <header>
+      <button id="brand" data-a="about" title="Về REVORA MOTO">
+        <svg width="40" height="40" viewBox="0 0 44 44" fill="none">
+          <defs>
+            <linearGradient id="r" x2="1" y2="1">
+              <stop stop-color="#1253dc" />
+              <stop offset="1" stop-color="#00bfd4" />
+            </linearGradient>
+          </defs>
+          <rect width="44" height="44" rx="13" fill="url(#r)" />
+          <path fill="white" d="M12 11H30Q39 11 34 20L29 26H24L30 34H22L14 21H25L28 17H9ZM11 21H16L10 34H4Z" />
+        </svg>
+        <div>REVORA <em>MOTO</em><small>GARA THÔNG MINH 3D</small></div>
+      </button>
+      <div id="stats"></div>
+      <nav id="nav"></nav>
+    </header>
+    <aside id="left">
+      <div class="head" id="lh"></div>
+      <div id="rooms" class="scroll"></div>
+    </aside>
+    <aside id="right">
+      <div class="head" id="rh"></div>
+      <div id="agents" class="scroll"></div>
+      <button id="advice" data-a="insight"></button>
+    </aside>
+    <div id="views"></div>
+    <div id="lens"></div>
+    <div id="peek"></div>
+    <section id="dock">
+      <div id="relayBar"></div>
+      <div id="mini"></div>
+      <div id="followbar" hidden></div>
+      <div id="feed"></div>
+      <div id="command"></div>
+    </section>
+    <div id="tooltip"></div>
+    <div id="toasts" aria-live="polite"></div>
+    <section id="sheet" role="dialog" aria-label="Chi tiết" hidden>
+      <div id="sheetTop"></div>
+      <div id="content" class="scroll"></div>
+    </section>
+    <dialog id="confirm">
+      <h2 id="question"></h2>
+      <p id="warning"></p>
+      <form method="dialog">
+        <button value="no">Hủy</button><button class="primary" value="yes">Xác nhận</button>
+      </form>
+    </dialog>
+    <script src="vendor/three.min.js"></script>
+    <script src="vendor/icons.js"></script>
+    <script type="application/json" id="sessionInfo">
+      null
+    </script>
+    <script src="commerce.js"></script>
+    <script src="projects23.js"></script>
+    <script src="notice24.js"></script>
+    <script src="team20.js"></script>
+    <script src="access.js"></script>
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
+    <script src="interface.js"></script>
+    <script src="people.js"></script>
+    <script src="bikes.js"></script>
+    <script src="traffic.js"></script>
+    <script src="factory.js"></script>
+    <script src="service.js"></script>
+    <script src="exterior.js"></script>
+    <script src="campus.js"></script>
+    <script src="production.js"></script>
+    <script src="mill.js"></script>
+    <script src="trials.js"></script>
+    <script src="trial-view.js"></script>
+    <script src="scene.js"></script>
+    <script src="software.js"></script>
+    <script src="track.js"></script>
+    <script src="graphics.js"></script>
+    <dialog id="driveApp" aria-label="Kho B1 và tự lái"></dialog>
+    <script src="motor181.js"></script>
+    <script src="road-game.js"></script>
+    <script src="city.js"></script>
+    <script src="race19.js"></script>
+    <script src="drive.js"></script>
+    <dialog id="uniforms" aria-label="Đồng phục 12 phòng ban"></dialog>
+    <script src="uniforms.js"></script>
+    <dialog id="center" aria-label="Trung tâm điều hành REVORA">
+      <div class="hubBar">
+        <strong><span>REVORA</span> MOTO</strong>
+        <span id="roleHint"></span>
+        <button id="backToMap" aria-label="Về gara 3D" type="button" autofocus>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15" />
+          </svg>
+          Về gara 3D <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div id="centerHost"></div>
+    </dialog>
+    <template id="centerContent">
+      <link rel="stylesheet" href="portal.css" />
+      <link rel="stylesheet" href="dashboard.css" />
+      <link rel="stylesheet" href="work20.css" />
+      <link rel="stylesheet" href="ai23.css" />
+      <link rel="stylesheet" href="planner24.css" />
+      <section class="workspace">
+        <main id="app"></main>
+        <dialog id="editor"></dialog>
+        <div id="notice" role="status" hidden></div>
+      </section>
+    </template>
+    <script src="center.js"></script>
+    <script src="business.js"></script>
+    <script src="portal.js"></script>
+    <script src="gmail-panel26.js"></script>
+    <script src="handover.js"></script>
+    <script src="relay.js"></script>
+    <section id="rv16" hidden></section>
+    <script src="vendor/qr16.js"></script>
+    <script src="core17.js"></script>
+    <script src="hub16.js"></script>
+    <script src="district16.js"></script>
+    <script src="twin16.js"></script>
+    <script src="desk16.js"></script>
+    <dialog id="lab17" aria-label="Phòng kỹ thuật"></dialog>
+    <section id="life17" hidden></section>
+    <script src="studio17.js"></script>
+    <script src="life17.js"></script>
+    <script src="control17.js"></script>
+    <dialog id="living18" aria-label="REVORA Living Garage"></dialog>
+    <script src="human18.js"></script>
+    <script src="world18.js"></script>
+    <script src="workshop18.js"></script>
+    <script src="living18.js"></script>
+    <script src="flow22.js"></script>
+    <script src="dispatch21.js"></script>
+    <script src="live21.js"></script>
+    <script src="intelligence23.js"></script>
+    <script src="ai23.js"></script>
+    <script src="planner24.js"></script>
+    <script src="bridge24.js"></script>
+    <script src="work20.js"></script>
+    <script src="start.js"></script>
+  </body>
+</html>

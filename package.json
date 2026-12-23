@@ -1,0 +1,11 @@
+{
+  "name":"revora-moto-v26-launcher",
+  "private":true,
+  "version":"26.0.0",
+  "scripts":{
+    "start":"node run-v26.cjs",
+    "dev":"node run-v26.cjs",
+    "backup":"node run-v26.cjs --backup",
+    "test":"npm --prefix revora test"
+  }
+}

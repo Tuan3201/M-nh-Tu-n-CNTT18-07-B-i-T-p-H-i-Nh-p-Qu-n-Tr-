@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
+.revora*/
+system.json
+*.db
+*.sqlite*
+.DS_Store
+Thumbs.db
+
+client_secret*.json
+gmail-oauth*.json
+credentials.json
+token.json
+gmail-client26.json
